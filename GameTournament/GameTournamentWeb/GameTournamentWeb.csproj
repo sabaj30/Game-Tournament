@@ -4,6 +4,7 @@
 	  <TargetFramework>net9.0</TargetFramework>
 	  <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>GameTournamentWeb-Auth-9f4c2a1e</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>

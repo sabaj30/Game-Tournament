@@ -1,6 +1,63 @@
 @GameTournamentWeb_HostAddress = http://localhost:5165
 
-GET {{GameTournamentWeb_HostAddress}}/weatherforecast/
-Accept: application/json
+### ثبت نام
+POST {{GameTournamentWeb_HostAddress}}/api/auth/register
+Content-Type: application/json
 
-###
+{
+  "userName": "player1",
+  "email": "player1@example.com",
+  "password": "P@ssw0rd123"
+}
+
+### ورود (دریافت AccessToken و RefreshToken)
+POST {{GameTournamentWeb_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "userName": "admin",
+  "password": "Admin@123456"
+}
+
+### تمدید توکن
+POST {{GameTournamentWeb_HostAddress}}/api/auth/refresh-token
+Content-Type: application/json
+
+{
+  "refreshToken": "PASTE_REFRESH_TOKEN_HERE"
+}
+
+### باطل کردن توکن رفرش (خروج)
+POST {{GameTournamentWeb_HostAddress}}/api/auth/revoke-token
+Content-Type: application/json
+
+{
+  "refreshToken": "PASTE_REFRESH_TOKEN_HERE"
+}
+
+### فراموشی رمز عبور (ارسال کد تایید به ایمیل ثبت‌شده)
+POST {{GameTournamentWeb_HostAddress}}/api/auth/forgot-password
+Content-Type: application/json
+
+{
+  "email": "sabajafaricc@gmail.com"
+}
+
+### بررسی کد تایید
+POST {{GameTournamentWeb_HostAddress}}/api/auth/verify-reset-code
+Content-Type: application/json
+
+{
+  "email": "sabajafaricc@gmail.com",
+  "code": "123456"
+}
+
+### تغییر رمز عبور با کد تایید
+POST {{GameTournamentWeb_HostAddress}}/api/auth/reset-password
+Content-Type: application/json
+
+{
+  "email": "sabajafaricc@gmail.com",
+  "code": "123456",
+  "newPassword": "NewP@ssw0rd123"
+}

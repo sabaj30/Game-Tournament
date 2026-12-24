@@ -20,7 +20,8 @@ namespace GameTournamentDomain.Entities
 
         public Player Player { get; set; }
 
+        public ICollection<RefreshToken> RefreshTokens { get; set; } = new List<RefreshToken>();
 
-
+        public ICollection<PasswordResetCode> PasswordResetCodes { get; set; } = new List<PasswordResetCode>();
     }
 }

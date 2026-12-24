@@ -4,6 +4,7 @@ using GameTournamentApplication.Services.JwtServices;
 using GameTournamentDomain.Entities;
 using GameTournamentInfrastructure.Persistence;
 using GameTournamentInfrastructure.Persistence.Seeders;
+using GameTournamentInfrastructure.Services.EmailServices;
 using GameTournamentWeb.ExceptionHandling;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
@@ -26,6 +27,7 @@ builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IGameService, GameService>();
 builder.Services.AddScoped<IJwtService, JwtService>();
+builder.Services.AddScoped<IEmailService, SmtpEmailService>();
 builder.Services.AddScoped<AdminSeed>();
 builder.Services.AddScoped<PasswordHasher<User>>();
 

@@ -1,4 +1,5 @@
-﻿using GameTournamentDomain.Entities;
+﻿using GameTournamentApplication.Services.AuthServices;
+using GameTournamentDomain.Entities;
 using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
@@ -15,7 +16,7 @@ namespace GameTournamentApplication.Services.JwtServices
             _configuration = configuration;
         }
 
-        public string GenerateToken(User user, CancellationToken cancellationToken)
+        public string GenerateToken(User user, CancellationToken cancellationToken, DateTime? expiresAt = null)
         {
             var claims = new List<Claim>
             {
@@ -44,14 +45,12 @@ namespace GameTournamentApplication.Services.JwtServices
 
             var credentials = new SigningCredentials(securityKey,SecurityAlgorithms.HmacSha256);
 
-            var expireMinutes = int.Parse(_configuration["Jwt:ExpireMinutes"]!);
-
             var token = new JwtSecurityToken
                 (
                 issuer: _configuration["Jwt:Issuer"],
                 audience: _configuration["Jwt:Audience"],
                 claims: claims,
-                expires: DateTime.UtcNow.AddMinutes(expireMinutes),
+                expires: expiresAt ?? GetAccessTokenExpiration(),
                 signingCredentials: credentials
                 );
 
@@ -60,6 +59,17 @@ namespace GameTournamentApplication.Services.JwtServices
             var tokenString = tokenHandler.WriteToken(token);
 
             return tokenString;
+        }
+
+        public string GenerateRefreshToken()
+        {
+            return SecurityTokens.GenerateRefreshToken();
+        }
+
+        public DateTime GetAccessTokenExpiration()
+        {
+            var expireMinutes = int.Parse(_configuration["Jwt:ExpireMinutes"]!);
+            return DateTime.UtcNow.AddMinutes(expireMinutes);
         }
     }
 }
