@@ -162,7 +162,27 @@ namespace GameTournamentApplication.Services.AuthServices
 
             newUser.PasswordHash = passwordHash;
 
+            // همزمان با ثبتنام، پروفایل پلیر و کیف پولش هم ساخته می‌شود (یک تراکنش)
+            var player = new Player
+            {
+                Nickname = request.UserName,
+                User = newUser,
+                TotalScore = 0,
+                CreateTime = DateTime.UtcNow,
+                UpdateTime = DateTime.UtcNow
+            };
+
+            var wallet = new Wallet
+            {
+                Player = player,
+                Balance = 0,
+                CreateTime = DateTime.UtcNow,
+                UpdateTime = DateTime.UtcNow
+            };
+
             await _championDbContext.Users.AddAsync(newUser, cancellationToken);
+            await _championDbContext.Players.AddAsync(player, cancellationToken);
+            await _championDbContext.Wallets.AddAsync(wallet, cancellationToken);
             await _championDbContext.SaveChangesAsync(cancellationToken);
 
             return Result.Success();

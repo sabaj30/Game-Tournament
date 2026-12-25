@@ -16,6 +16,17 @@ namespace GameTournamentDomain.Entities
 
 
         public User User { get; set; }
+
+        public Wallet? Wallet { get; set; }
+
         public ICollection<Team> Teams { get; set; } = [];
+
+        public ICollection<CompetitionParticipant> Competitions { get; set; } = [];
+
+        public ICollection<BracketMatch> MatchesAsPlayer1 { get; set; } = [];
+
+        public ICollection<BracketMatch> MatchesAsPlayer2 { get; set; } = [];
+
+        public ICollection<BracketMatch> WonMatches { get; set; } = [];
     }
 }

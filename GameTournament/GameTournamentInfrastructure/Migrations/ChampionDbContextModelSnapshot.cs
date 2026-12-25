@@ -22,6 +22,197 @@ namespace GameTournamentInfrastructure.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("GameTournamentDomain.Entities.BracketMatch", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("CompetitionId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreateTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("MatchNumber")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("Player1Id")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("Player2Id")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Round")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("UpdateTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("UserCreatedId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("UserModifiedId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("WinnerId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Player1Id");
+
+                    b.HasIndex("Player2Id");
+
+                    b.HasIndex("WinnerId");
+
+                    b.HasIndex("CompetitionId", "Round", "MatchNumber")
+                        .IsUnique();
+
+                    b.ToTable("BracketMatches");
+                });
+
+            modelBuilder.Entity("GameTournamentDomain.Entities.CoinTransaction", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<long>("Amount")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("BalanceAfter")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime>("CreateTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ReferenceKey")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<int>("Type")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("UpdateTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("UserCreatedId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("UserModifiedId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("WalletId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("WalletId");
+
+                    b.HasIndex("WalletId", "ReferenceKey")
+                        .IsUnique();
+
+                    b.ToTable("CoinTransactions");
+                });
+
+            modelBuilder.Entity("GameTournamentDomain.Entities.Competition", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreateTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("GameId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Mode")
+                        .HasColumnType("int");
+
+                    b.Property<int>("PrizeCoins")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("StartAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("UpdateTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("UserCreatedId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("UserModifiedId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("WinnerPlayerId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("GameId");
+
+                    b.HasIndex("WinnerPlayerId");
+
+                    b.ToTable("Competitions");
+                });
+
+            modelBuilder.Entity("GameTournamentDomain.Entities.CompetitionParticipant", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("CompetitionId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreateTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("PlayerId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("UpdateTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("UserCreatedId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("UserModifiedId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PlayerId");
+
+                    b.HasIndex("CompetitionId", "PlayerId")
+                        .IsUnique();
+
+                    b.ToTable("CompetitionParticipants");
+                });
+
             modelBuilder.Entity("GameTournamentDomain.Entities.Game", b =>
                 {
                     b.Property<int>("Id")
@@ -340,6 +531,40 @@ namespace GameTournamentInfrastructure.Migrations
                     b.ToTable("Users");
                 });
 
+            modelBuilder.Entity("GameTournamentDomain.Entities.Wallet", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<long>("Balance")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime>("CreateTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("PlayerId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("UpdateTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("UserCreatedId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("UserModifiedId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PlayerId")
+                        .IsUnique();
+
+                    b.ToTable("Wallets");
+                });
+
             modelBuilder.Entity("PlayerTeam", b =>
                 {
                     b.Property<int>("PlayersId")
@@ -353,6 +578,86 @@ namespace GameTournamentInfrastructure.Migrations
                     b.HasIndex("TeamsId");
 
                     b.ToTable("PlayerTeam");
+                });
+
+            modelBuilder.Entity("GameTournamentDomain.Entities.BracketMatch", b =>
+                {
+                    b.HasOne("GameTournamentDomain.Entities.Competition", "Competition")
+                        .WithMany("Matches")
+                        .HasForeignKey("CompetitionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("GameTournamentDomain.Entities.Player", "Player1")
+                        .WithMany("MatchesAsPlayer1")
+                        .HasForeignKey("Player1Id")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("GameTournamentDomain.Entities.Player", "Player2")
+                        .WithMany("MatchesAsPlayer2")
+                        .HasForeignKey("Player2Id")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("GameTournamentDomain.Entities.Player", "Winner")
+                        .WithMany("WonMatches")
+                        .HasForeignKey("WinnerId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Competition");
+
+                    b.Navigation("Player1");
+
+                    b.Navigation("Player2");
+
+                    b.Navigation("Winner");
+                });
+
+            modelBuilder.Entity("GameTournamentDomain.Entities.CoinTransaction", b =>
+                {
+                    b.HasOne("GameTournamentDomain.Entities.Wallet", "Wallet")
+                        .WithMany("Transactions")
+                        .HasForeignKey("WalletId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Wallet");
+                });
+
+            modelBuilder.Entity("GameTournamentDomain.Entities.Competition", b =>
+                {
+                    b.HasOne("GameTournamentDomain.Entities.Game", "Game")
+                        .WithMany()
+                        .HasForeignKey("GameId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("GameTournamentDomain.Entities.Player", "WinnerPlayer")
+                        .WithMany()
+                        .HasForeignKey("WinnerPlayerId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Game");
+
+                    b.Navigation("WinnerPlayer");
+                });
+
+            modelBuilder.Entity("GameTournamentDomain.Entities.CompetitionParticipant", b =>
+                {
+                    b.HasOne("GameTournamentDomain.Entities.Competition", "Competition")
+                        .WithMany("Participants")
+                        .HasForeignKey("CompetitionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("GameTournamentDomain.Entities.Player", "Player")
+                        .WithMany("Competitions")
+                        .HasForeignKey("PlayerId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Competition");
+
+                    b.Navigation("Player");
                 });
 
             modelBuilder.Entity("GameTournamentDomain.Entities.PasswordResetCode", b =>
@@ -418,6 +723,17 @@ namespace GameTournamentInfrastructure.Migrations
                     b.Navigation("Tournament");
                 });
 
+            modelBuilder.Entity("GameTournamentDomain.Entities.Wallet", b =>
+                {
+                    b.HasOne("GameTournamentDomain.Entities.Player", "Player")
+                        .WithOne("Wallet")
+                        .HasForeignKey("GameTournamentDomain.Entities.Wallet", "PlayerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Player");
+                });
+
             modelBuilder.Entity("PlayerTeam", b =>
                 {
                     b.HasOne("GameTournamentDomain.Entities.Player", null)
@@ -433,9 +749,29 @@ namespace GameTournamentInfrastructure.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("GameTournamentDomain.Entities.Competition", b =>
+                {
+                    b.Navigation("Matches");
+
+                    b.Navigation("Participants");
+                });
+
             modelBuilder.Entity("GameTournamentDomain.Entities.Game", b =>
                 {
                     b.Navigation("TournamentGames");
+                });
+
+            modelBuilder.Entity("GameTournamentDomain.Entities.Player", b =>
+                {
+                    b.Navigation("Competitions");
+
+                    b.Navigation("MatchesAsPlayer1");
+
+                    b.Navigation("MatchesAsPlayer2");
+
+                    b.Navigation("Wallet");
+
+                    b.Navigation("WonMatches");
                 });
 
             modelBuilder.Entity("GameTournamentDomain.Entities.Tournament", b =>
@@ -451,6 +787,11 @@ namespace GameTournamentInfrastructure.Migrations
                         .IsRequired();
 
                     b.Navigation("RefreshTokens");
+                });
+
+            modelBuilder.Entity("GameTournamentDomain.Entities.Wallet", b =>
+                {
+                    b.Navigation("Transactions");
                 });
 #pragma warning restore 612, 618
         }

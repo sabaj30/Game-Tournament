@@ -1,6 +1,9 @@
 using GameTournamentApplication.Services.AuthServices;
+using GameTournamentApplication.Services.CompetitionServices;
 using GameTournamentApplication.Services.GameServices;
 using GameTournamentApplication.Services.JwtServices;
+using GameTournamentApplication.Services.PlayerServices;
+using GameTournamentApplication.Services.WalletServices;
 using GameTournamentDomain.Entities;
 using GameTournamentInfrastructure.Persistence;
 using GameTournamentInfrastructure.Persistence.Seeders;
@@ -28,6 +31,9 @@ builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IGameService, GameService>();
 builder.Services.AddScoped<IJwtService, JwtService>();
 builder.Services.AddScoped<IEmailService, SmtpEmailService>();
+builder.Services.AddScoped<IPlayerProfileService, PlayerProfileService>();
+builder.Services.AddScoped<ICompetitionService, CompetitionService>();
+builder.Services.AddScoped<IWalletService, WalletService>();
 builder.Services.AddScoped<AdminSeed>();
 builder.Services.AddScoped<PasswordHasher<User>>();
 

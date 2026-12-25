@@ -61,3 +61,58 @@ Content-Type: application/json
   "code": "123456",
   "newPassword": "NewP@ssw0rd123"
 }
+
+### ساخت بازی (Admin)
+POST {{GameTournamentWeb_HostAddress}}/api/games
+Content-Type: application/json
+Authorization: Bearer PASTE_ADMIN_ACCESS_TOKEN_HERE
+
+{
+  "name": "Solo Racing",
+  "description": "مسابقه تک نفره",
+  "isActive": true
+}
+
+### ساخت مسابقه تک نفره با جایزه ۱۰۰۰ سکه (Admin)
+POST {{GameTournamentWeb_HostAddress}}/api/competitions
+Content-Type: application/json
+Authorization: Bearer PASTE_ADMIN_ACCESS_TOKEN_HERE
+
+{
+  "title": "جام بهار",
+  "gameId": 1,
+  "prizeCoins": 1000
+}
+
+### لیست مسابقات
+GET {{GameTournamentWeb_HostAddress}}/api/competitions
+Authorization: Bearer PASTE_ACCESS_TOKEN_HERE
+
+### جزئیات مسابقه و براکت
+GET {{GameTournamentWeb_HostAddress}}/api/competitions/1
+Authorization: Bearer PASTE_ACCESS_TOKEN_HERE
+
+### ثبتنام در مسابقه (پلیر)
+POST {{GameTournamentWeb_HostAddress}}/api/competitions/1/join
+Authorization: Bearer PASTE_ACCESS_TOKEN_HERE
+
+### شروع مسابقه و تولید براکت (Admin)
+POST {{GameTournamentWeb_HostAddress}}/api/competitions/1/start
+Authorization: Bearer PASTE_ADMIN_ACCESS_TOKEN_HERE
+
+### اعلام نتیجه یک بازی براکت (Admin)
+POST {{GameTournamentWeb_HostAddress}}/api/competitions/1/matches/1/result
+Content-Type: application/json
+Authorization: Bearer PASTE_ADMIN_ACCESS_TOKEN_HERE
+
+{
+  "winnerPlayerId": 1
+}
+
+### کیف پول من و تراکنشها
+GET {{GameTournamentWeb_HostAddress}}/api/wallet/me
+Authorization: Bearer PASTE_ACCESS_TOKEN_HERE
+
+### جدول برترینها
+GET {{GameTournamentWeb_HostAddress}}/api/wallet/leaderboard?top=10
+Authorization: Bearer PASTE_ACCESS_TOKEN_HERE
